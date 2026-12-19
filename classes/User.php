@@ -129,6 +129,7 @@ class User extends Database
             die('Error update the user: ' . $this->conn->error);
         }
     }
+    // This function is used to delete and log out the user.
     public function delete()
     {
         session_start();
@@ -138,6 +139,7 @@ class User extends Database
 
         if ($this->conn->query($sql)) {
             $this->logout();
+            // Call the logout() function.
         } else {
             die('Error deleting your account: ' . $this->conn->error);
         }
